@@ -1,0 +1,16 @@
+node_modules
+dist
+out
+.DS_Store
+.eslintcache
+*.log*
+data
+analysis/.venv
+analysis/*.log
+__pycache__
+*.tsbuildinfo
+pack
+build
+analysis
+.vscode
+docs

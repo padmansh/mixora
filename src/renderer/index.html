@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Mixora</title>
+    <!-- No network at run time: everything is served from the app bundle.
+         blob: and wasm-unsafe-eval are for the time-stretch AudioWorklet, which
+         loads its own code from a blob and compiles WebAssembly. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' blob: 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: dj:; media-src 'self' blob: dj:; connect-src 'self' dj:; font-src 'self' data:; worker-src 'self' blob:"
+    />
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

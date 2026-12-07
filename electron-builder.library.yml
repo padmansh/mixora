@@ -1,0 +1,15 @@
+# A Mac release with the music inside, for testing on another Mac of mine.
+# Build the library first: analysis/.venv/bin/python analysis/make_pack.py
+extends: electron-builder.yml
+extraResources:
+  - from: pack/library
+    to: library
+mac:
+  target:
+    - target: dmg
+      arch:
+        - arm64
+dmg:
+  artifactName: ${productName}-${version}-mac-arm64-with-library.${ext}
+  # The FLAC files do not compress, so skip the slow compression pass.
+  format: ULFO

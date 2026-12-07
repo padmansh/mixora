@@ -1,0 +1,67 @@
+@import 'tailwindcss';
+
+/* Colours and type from the Mixora design canvas ("Color and type"). */
+@theme {
+  --color-void: #0a0a0c; /* app ground */
+  --color-deck: #0e0e11; /* the middle panel, wells inside panels */
+  --color-nebula: #131316; /* panels and cards */
+  --color-orbit: #26262b; /* borders, tracks, dividers */
+  --color-orbit-soft: #1d1d21; /* row dividers inside panels */
+  --color-dust: #9c9a94; /* secondary text, labels */
+  --color-mist: #c4c1ba; /* body text one step down */
+  --color-stardust: #ede8df; /* text, logo, vinyl, primary buttons */
+  --color-halo: #d9a66b; /* the one accent: now playing, next move */
+  /* older names, so screens that use them pick up the palette */
+  --color-ink: #0a0a0c;
+  --color-paper: #ede8df;
+
+  --font-sans: 'Inter Variable', Inter, system-ui, -apple-system, sans-serif;
+  --font-display: 'Outfit', 'Avenir Next', sans-serif;
+
+  --animate-spin-record: spin-record 1.8s linear infinite;
+  --animate-spin-mark: spin-record 6s linear infinite;
+  --animate-rise: rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes spin-record {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-void text-stardust font-sans antialiased;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  user-select: none;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+button {
+  font: inherit;
+}
+
+input::placeholder {
+  color: var(--color-dust);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-spin-record,
+  .animate-spin-mark {
+    animation: none;
+  }
+}
